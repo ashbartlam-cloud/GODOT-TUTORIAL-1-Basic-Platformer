@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://5ehwom5kd8y5"]
+
+[ext_resource type="Script" uid="uid://22fqodg3xdg7" path="res://scenes/player.gd" id="1_g2els"]
+[ext_resource type="Texture2D" uid="uid://dq71y7v40lwbj" path="res://icon.svg" id="2_qhqgy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bswci"]
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_g2els")
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_qhqgy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+scale = Vector2(3.11, 3.11)
+shape = SubResource("RectangleShape2D_bswci")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+scale = Vector2(0.436948, 4.47731)
+position_smoothing_enabled = true
+position_smoothing_speed = 9.05

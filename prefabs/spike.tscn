@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://cs6xppl0n6s1e"]
+
+[ext_resource type="Script" uid="uid://dauxajab40bi3" path="res://scripts/spike.gd" id="1_i4d64"]
+[ext_resource type="Texture2D" uid="uid://divpdfoiwlmev" path="res://assets/Vector/Tiles/spikes.svg" id="2_i4d64"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5xbjy"]
+size = Vector2(16.6667, 8.33333)
+
+[node name="Spike" type="Area2D"]
+script = ExtResource("1_i4d64")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.307, 0.305)
+texture = ExtResource("2_i4d64")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5)
+scale = Vector2(1.2, 1.2)
+shape = SubResource("RectangleShape2D_5xbjy")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
